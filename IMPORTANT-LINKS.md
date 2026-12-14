@@ -15,3 +15,9 @@
 - **Helper script:** `scripts/Prepare-RodeCasterPads.ps1` (same content)
 - **Official SMART Pads guide:** https://rode.com/en-us/user-guides/rodecaster-duo/using-the-smart-pads
 - **RØDECaster App (Windows):** https://update.rode.com/rc-app/RODECaster_App_WIN.zip
+
+## TikTok Live FAQ (بدون بوت غير معتمد)
+
+- **دليل الردود والتفعيل:** `docs/tiktok-live/FAQ-READY-REPLIES-AR.md`
+- **نص الشاشة:** `docs/tiktok-live/OVERLAY-FAQ.txt`
+- **ورقة المشرف:** `docs/tiktok-live/MOD-CHEATSHEET-AR.txt`
