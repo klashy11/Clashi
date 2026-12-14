@@ -16,6 +16,12 @@
 - **Official SMART Pads guide:** https://rode.com/en-us/user-guides/rodecaster-duo/using-the-smart-pads
 - **RØDECaster App (Windows):** https://update.rode.com/rc-app/RODECaster_App_WIN.zip
 
+## الذكاء الاصطناعي المحلي (ابدأ بعد 3:00 م قطر)
+
+- **خطة سريعة:** `LOCAL-AI-PLAN.md`
+- **دليل مفصّل:** `docs/local-llm/ARABIC-LOCAL-LLM-GUIDE.md`
+- **الخلاصة:** LM Studio للتجربة · Ollama لليوم · Qwen3-8B للتبديل · Jais-3-7B / ALLaM 7B للعربي · Piper Miro للصوت
+
 ## TikTok Live FAQ (بدون بوت غير معتمد)
 
 - **دليل الردود والتفعيل:** `docs/tiktok-live/FAQ-READY-REPLIES-AR.md`
