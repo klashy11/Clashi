@@ -10,7 +10,8 @@
 
 ## RØDECaster Duo SMART Pads
 
-- **Windows setup guide:** `docs/rodecaster-duo/SMART-PADS-WINDOWS-SETUP.md`
-- **Helper script:** `scripts/Prepare-RodeCasterPads.ps1`
+- **Easy folder:** `RodeCasterDuo/` (guide + script together)
+- **Windows setup guide:** `docs/rodecaster-duo/SMART-PADS-WINDOWS-SETUP.md` (same content)
+- **Helper script:** `scripts/Prepare-RodeCasterPads.ps1` (same content)
 - **Official SMART Pads guide:** https://rode.com/en-us/user-guides/rodecaster-duo/using-the-smart-pads
 - **RØDECaster App (Windows):** https://update.rode.com/rc-app/RODECaster_App_WIN.zip
