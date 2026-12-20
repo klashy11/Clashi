@@ -94,6 +94,18 @@ class Settings:
     memory_db_path: Path
     memory_max_turns: int
     system_prompt: str
+    file_roots: list[Path]
+    scripts_dir: Path
+    discord_bot_token: str
+    openwebui_host: str
+    openwebui_port: int
+
+    @property
+    def openwebui_base_url(self) -> str:
+        host = self.openwebui_host
+        if ":" in host and not host.startswith("["):
+            host = f"[{host}]"
+        return f"http://{host}:{self.openwebui_port}"
 
     @property
     def ollama_base_url(self) -> str:
@@ -111,6 +123,13 @@ def load_settings(env_path: Path | None = None) -> Settings:
         raise ValueError(
             "OLLAMA_HOST must be a local address: 127.0.0.1, localhost, or ::1"
         )
+    openwebui_host = _read("OPENWEBUI_HOST", file_values, "127.0.0.1")
+    if openwebui_host not in LOCAL_HOSTS:
+        raise ValueError(
+            "OPENWEBUI_HOST must be a local address: 127.0.0.1, localhost, or ::1"
+        )
+    roots_raw = _read("FILE_ROOTS", file_values, str(ROOT))
+    file_roots = [_resolve_path(part.strip()) for part in roots_raw.split(os.pathsep) if part.strip()]
 
     return Settings(
         ollama_host=host,
@@ -134,4 +153,9 @@ def load_settings(env_path: Path | None = None) -> Settings:
             "أجب دائمًا بنفس لغة سؤال المستخدم. إذا كان السؤال بالعربي أجب بالعربي فقط. "
             "إذا كان بالإنجليزي أجب بالإنجليزي فقط. لا تخلط اللغتين إلا إذا طُلب ذلك صراحة.",
         ),
+        file_roots=file_roots,
+        scripts_dir=_resolve_path(_read("SCRIPTS_DIR", file_values, "scripts")),
+        discord_bot_token=_read("DISCORD_BOT_TOKEN", file_values, ""),
+        openwebui_host=openwebui_host,
+        openwebui_port=_read_int("OPENWEBUI_PORT", file_values, 8080),
     )

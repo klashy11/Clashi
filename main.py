@@ -27,8 +27,12 @@ import argparse
 import sys
 
 from config import Settings, load_settings
+from discord_read import DiscordError, DiscordReader
+from files import FileAccessError, list_files, read_text_file
 from llm import LLMError, OllamaClient
 from memory import ConversationMemory, MemoryError
+from scripts import ScriptError, list_scripts, run_script
+from search import SearchError, search_web
 from tts import PiperTTS, TTSError
 
 
@@ -77,6 +81,37 @@ def ask(
     return reply
 
 
+def handle_command(text: str, settings: Settings) -> str:
+    parts = text.split(maxsplit=2)
+    command = parts[0]
+    try:
+        if command == "/search" and len(parts) >= 2:
+            query = text.split(maxsplit=1)[1]
+            results = search_web(query)
+            return "\n".join(f"{item['title']} — {item['url']}" for item in results)
+        if command == "/files":
+            path = parts[1] if len(parts) > 1 else "."
+            names = list_files(path, settings.file_roots)
+            return "\n".join(names) if names else "(empty)"
+        if command == "/read" and len(parts) >= 2:
+            return read_text_file(parts[1], settings.file_roots)
+        if command == "/discord":
+            guilds = DiscordReader(settings.discord_bot_token).list_guilds()
+            if not guilds:
+                return "No Discord servers are visible to this bot."
+            return "\n".join(f"{item['name']} ({item['id']})" for item in guilds)
+        if command == "/scripts":
+            names = list_scripts(settings.scripts_dir)
+            return "\n".join(names) if names else "(no scripts)"
+        if command == "/run" and len(parts) >= 2:
+            name = parts[1]
+            answer = input(f"Approve running {name}? Type yes to approve: ").strip().lower()
+            return run_script(settings.scripts_dir, name, approved=answer == "yes")
+        return "Commands: /search, /files, /read, /discord, /scripts, /run, /clear, /exit"
+    except (SearchError, FileAccessError, DiscordError, ScriptError) as exc:
+        return f"Error: {exc}"
+
+
 def run(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
@@ -115,6 +150,9 @@ def run(argv: list[str] | None = None) -> int:
             if text == "/clear":
                 memory.clear()
                 print("Memory cleared.")
+                continue
+            if text.startswith("/"):
+                print(handle_command(text, settings))
                 continue
             print(ask(text, settings, client, memory, speaker, args.speak))
     except (LLMError, TTSError, MemoryError, ValueError) as exc:

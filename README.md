@@ -7,9 +7,11 @@ Open-source local chat assistant. It talks only to Ollama on this computer, stor
 - Sends chat messages to a local Ollama model.
 - Keeps the latest conversation turns in `data/memory.sqlite3`.
 - Optionally writes a WAV file with Piper.
+- Searches the public web, lists and reads files inside approved folders, and reads Discord channels the bot token can already see.
+- Runs a script from `scripts/` only after you type `yes`.
 - Reads model name, ports, and paths from `.env` or the process environment.
 
-It does not call cloud APIs, and it refuses any Ollama host other than `127.0.0.1`, `localhost`, or `::1`.
+It refuses any Ollama or Open WebUI host other than `127.0.0.1`, `localhost`, or `::1`. Web search and Discord are the only outbound lookups, and Discord stays off until `DISCORD_BOT_TOKEN` is set.
 
 ## Requirements
 
@@ -45,8 +47,16 @@ python main.py
 
 Inside the chat:
 
+- `/search words` searches the public web
+- `/files` lists an approved folder
+- `/read path` reads one text file from an approved folder
+- `/discord` lists servers the bot can read
+- `/scripts` lists approved scripts
+- `/run show-time.py` asks for approval, then runs that script
 - `/clear` deletes saved turns
 - `/exit` quits
+
+To connect the same tools to Open WebUI, sign in as the admin and set `OPENWEBUI_EMAIL` and `OPENWEBUI_PASSWORD` in the environment, then run `python register_openwebui.py`. The script does not reset the password.
 
 ## Files
 
@@ -57,6 +67,12 @@ Inside the chat:
 | `tts.py` | Runs the local Piper binary |
 | `memory.py` | Saves recent turns in SQLite |
 | `main.py` | Command-line loop |
+| `search.py` | Public web search |
+| `files.py` | Approved-folder file listing and reading |
+| `discord_read.py` | Read-only Discord access |
+| `scripts.py` | Approved script runner |
+| `openwebui_tool.py` | Open WebUI tool file |
+| `register_openwebui.py` | Registers that tool after admin login |
 
 ## License
 
