@@ -7,7 +7,8 @@ Open-source local chat assistant. It talks only to Ollama on this computer, stor
 - Sends chat messages to a local Ollama model.
 - Keeps the latest conversation turns in `data/memory.sqlite3`.
 - Optionally writes a WAV file with Piper.
-- Searches the public web, lists and reads files inside approved folders, and reads Discord channels the bot token can already see.
+- Searches public DuckDuckGo instant answers, then Wikipedia if needed. This is not a full browser search.
+- Lists and reads files inside approved folders, and reads Discord channels the bot token can already see.
 - Runs a script from `scripts/` only after you type `yes`.
 - Reads model name, ports, and paths from `.env` or the process environment.
 
