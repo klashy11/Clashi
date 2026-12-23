@@ -1,0 +1,2 @@
+# هذا الأمر ينشئ المجلد /usr/lib/node_modules إن لم يكن موجوداً، ويجعل مالكه المستخدم ubuntu فقط، بصلاحية 755 حتى يقدر يكتب فيه من دون ما يصير المجلد قابلاً للكتابة للجميع.
+sudo install -d -o ubuntu -g ubuntu -m 755 /usr/lib/node_modules
